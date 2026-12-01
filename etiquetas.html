@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Etiquetas y Guías TABO</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style id="pageSize"></style>
 <style>
   :root{--gold:#D4AF37;--accent:#0E7A55;--bg:#FAF9F6;--surface:#FFFFFF;--surface-2:#F1EFE8;--ink:#1A1712;--muted:#6B6459;--border:rgba(26,23,18,.12);color-scheme:light;}
@@ -32,41 +32,58 @@
   input[type=range]{width:100%;accent-color:var(--accent);}
   .btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
   .btn{padding:8px 12px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:var(--ink);font-size:12.5px;cursor:pointer;}
-  .list{max-height:320px;overflow:auto;border:1px solid var(--border);border-radius:10px;}
+  .list{max-height:420px;overflow:auto;border:1px solid var(--border);border-radius:10px;}
   .row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px solid var(--border);font-size:13.5px;}
   .row:last-child{border-bottom:none;}
   .row .grow{flex:1;min-width:0;}
   .row .small{color:var(--muted);font-size:12px;}
   .row input[type=number]{width:72px;text-align:center;}
   .row input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);flex-shrink:0;}
+  .ord{border-bottom:1px solid var(--border);}
+  .ord:last-child{border-bottom:none;}
+  .ord .row{border-bottom:none;cursor:pointer;}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;padding:0 10px 12px 40px;}
   .print-btn{width:100%;padding:15px;border:none;border-radius:12px;background:var(--accent);color:#fff;font-size:16px;font-weight:700;cursor:pointer;}
   .print-btn:disabled{opacity:.5;cursor:default;}
   .hint{font-size:12.5px;color:var(--muted);line-height:1.6;margin:10px 0 0;}
   .preview-wrap{overflow-x:auto;}
   #labels{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
 
-  .label{background:#fff;color:#000;border:1px dashed #999;overflow:hidden;font-family:'IBM Plex Sans',Arial,sans-serif;line-height:1.22;display:flex;flex-direction:column;flex-shrink:0;}
+  .label{background:#fff;color:#000;border:1px dashed #999;overflow:hidden;font-family:'IBM Plex Sans',Arial,sans-serif;line-height:1.25;display:flex;flex-direction:column;flex-shrink:0;}
   .label b,.label .brand{font-family:'Manrope',Arial,sans-serif;}
   .tag{padding:1.6mm 2mm;flex-direction:row;align-items:center;gap:1.5mm;}
   .tag.vertical{flex-direction:column;justify-content:center;text-align:center;}
-  .tag .info{flex:1;min-width:0;display:flex;flex-direction:column;}
+  .tag .info{flex:1;min-width:0;display:flex;flex-direction:column;font-weight:600;}
   .tag .brand{font-weight:800;font-size:1.5em;letter-spacing:.04em;}
   .tag .talla{font-weight:800;font-size:1.9em;font-family:'Manrope',Arial,sans-serif;}
   .tag .price{font-weight:800;font-size:1.45em;}
   .tag .extra{font-size:.85em;}
   .qr{flex-shrink:0;}
-  .qr img,.qr canvas{width:100% !important;height:100% !important;}
-  .guide{padding:4mm;}
-  .guide .brand{font-weight:800;font-size:1.6em;letter-spacing:.04em;}
-  .guide .from{font-size:.85em;}
-  .guide hr{border:none;border-top:.5mm solid #000;margin:2mm 0;width:100%;}
-  .guide .k{font-size:.75em;font-weight:600;text-transform:uppercase;letter-spacing:.05em;}
-  .guide .to{font-weight:800;font-size:1.55em;font-family:'Manrope',Arial,sans-serif;}
-  .guide .addr{font-size:1.2em;font-weight:600;}
-  .guide .entrega{border:.5mm solid #000;padding:1.2mm 2mm;font-weight:800;text-transform:uppercase;text-align:center;margin:2mm 0;}
-  .guide .cobrar{border:.8mm solid #000;padding:2mm;font-weight:800;font-size:1.5em;text-align:center;margin-top:auto;}
-  .guide .foot{margin-top:auto;font-size:.75em;text-align:center;}
-  .guide .cobrar + .foot{margin-top:1.5mm;}
+  .qr img,.qr canvas{width:100% !important;height:100% !important;image-rendering:pixelated;}
+
+  /* Guía de envío (diseño elegante) */
+  .guide .fit{width:100mm;height:149.4mm;padding:4.5mm 5mm 4mm;display:flex;flex-direction:column;transform-origin:top left;flex-shrink:0;}
+  .guide .fit > *{flex-shrink:0;}
+  .guide .k{font-size:2.8mm;font-weight:700;text-transform:uppercase;letter-spacing:.4mm;}
+  .guide .top{display:flex;justify-content:space-between;font-size:3.1mm;font-weight:600;}
+  .guide .brand{font-weight:800;font-size:9.6mm;letter-spacing:3mm;text-align:center;padding-left:3mm;margin-top:1mm;line-height:1.2;}
+  .guide .sub{text-align:center;font-size:2.8mm;font-weight:700;letter-spacing:1.3mm;text-transform:uppercase;padding-left:1.3mm;}
+  .guide .from{font-size:3.2mm;font-weight:600;line-height:1.4;text-align:center;border-top:.35mm solid #000;border-bottom:.35mm solid #000;padding:1.4mm 0;margin:1.6mm 0;}
+  .guide .name{font-family:'Manrope',Arial,sans-serif;font-weight:800;font-size:6.4mm;margin:.6mm 0 .6mm;line-height:1.2;}
+  .guide .data{font-size:3.7mm;font-weight:600;}
+  .guide .dest{border:.6mm solid #000;border-radius:3mm;margin-top:1.8mm;overflow:hidden;}
+  .guide .dest .ent{display:flex;justify-content:space-between;gap:2mm;padding:1.2mm 3mm;border-bottom:.35mm solid #000;font-family:'Manrope',Arial,sans-serif;font-weight:700;font-size:3.1mm;text-transform:uppercase;letter-spacing:.3mm;}
+  .guide .dest .city{font-family:'Manrope',Arial,sans-serif;font-weight:800;font-size:8mm;text-transform:uppercase;letter-spacing:1mm;padding:.8mm 3mm 0;line-height:1.2;}
+  .guide .dest .dir{font-size:3.9mm;font-weight:700;padding:.4mm 3mm 1.8mm;}
+  .guide .cont{margin-top:1.8mm;}
+  .guide .item{display:flex;justify-content:space-between;gap:2mm;border-bottom:.35mm dotted #000;font-size:3.7mm;font-weight:600;padding:.5mm 0;}
+  .guide .notes{font-size:3.5mm;font-weight:600;margin-top:1mm;}
+  .guide .pay{margin-top:1.8mm;text-align:center;font-family:'Manrope',Arial,sans-serif;font-weight:800;font-size:4.8mm;letter-spacing:1.2mm;border:.5mm solid #000;border-radius:10mm;padding:1.2mm;}
+  .guide .pay.cod{background:#000;color:#fff;letter-spacing:.6mm;}
+  .guide .bottom{margin-top:auto;display:flex;gap:3.5mm;align-items:center;border-top:.35mm solid #000;padding-top:2mm;}
+  .guide .bottom .qr{width:19mm;height:19mm;}
+  .guide .bottom .t{font-size:3.1mm;font-weight:600;min-width:0;}
+  .guide .bottom .t b{display:block;font-weight:800;font-size:3.9mm;}
 
   @media print{
     html,body{background:#fff !important;margin:0;padding:0;}
@@ -74,8 +91,9 @@
     main{max-width:none;margin:0;padding:0;}
     .preview-wrap{overflow:visible;}
     #labels{display:block;margin:0;}
-    .label{border:none;break-after:page;page-break-after:always;}
+    .label{border:none;break-after:page;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
     .label:last-child{break-after:auto;page-break-after:auto;}
+    .guide .pay.cod{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
   }
 </style>
 </head>
@@ -140,32 +158,52 @@
           <div><label class="f" for="mEnt">Entrega</label><select id="mEnt"><option>Oficina Servientrega</option><option>A domicilio</option><option>Por motorista</option></select></div>
         </div>
         <div class="grid">
+          <div><label class="f" for="mCiudad">Ciudad</label><input type="text" id="mCiudad"></div>
           <div><label class="f" for="mDir">Dirección u oficina</label><input type="text" id="mDir"></div>
-          <div><label class="f" for="mCont">Contenido</label><input type="text" id="mCont" placeholder="Ej. 1 x Chaqueta TABO Vino M"></div>
+          <div><label class="f" for="mCont">Contenido</label><input type="text" id="mCont" placeholder="Ej. Chaqueta TABO · Vino M"></div>
+          <div><label class="f" for="mCant">Cantidad</label><input type="number" id="mCant" min="1" value="1"></div>
+        </div>
+        <div class="grid">
           <div><label class="f" for="mNotas">Notas</label><input type="text" id="mNotas"></div>
+          <div><label class="f" for="mPago">Pago</label><select id="mPago"><option value="pagado">Pagado</option><option value="cobrar">Cobrar al entregar</option><option value="nada">No mostrar</option></select></div>
+          <div><label class="f" for="mMonto">Monto a cobrar $</label><input type="number" id="mMonto" min="0" step="0.01"></div>
         </div>
       </div>
     </div>
     <div class="card">
-      <h2>2. Diseño</h2>
+      <h2>2. Tus datos (remitente)</h2>
       <div class="grid">
-        <div><label class="f" for="gFrom">Remitente</label><input type="text" id="gFrom" value="TABO Store"></div>
-        <div><label class="f" for="gTel">Tu teléfono</label><input type="text" id="gTel" value="0979805503"></div>
-        <div><label class="f" for="gCity">Tu ciudad</label><input type="text" id="gCity" value="Quito"></div>
+        <div><label class="f" for="rNombre">Nombre</label><input type="text" id="rNombre" placeholder="Tu nombre"></div>
+        <div><label class="f" for="rCed">Cédula</label><input type="text" id="rCed" placeholder="Tu cédula"></div>
+        <div><label class="f" for="rTel">Teléfono</label><input type="text" id="rTel" value="0979805503"></div>
+      </div>
+      <div class="grid">
+        <div><label class="f" for="rDir">Dirección o sector</label><input type="text" id="rDir" placeholder="Tu sector"></div>
+        <div><label class="f" for="rCiudad">Ciudad</label><input type="text" id="rCiudad" value="Quito"></div>
+      </div>
+      <p class="hint" style="margin-top:0;">Escríbelos una sola vez: se guardan solo en este equipo y no quedan en la página pública.</p>
+    </div>
+    <div class="card">
+      <h2>3. Diseño</h2>
+      <div class="grid">
+        <div><label class="f" for="gMarca">Marca</label><input type="text" id="gMarca" value="TABO"></div>
+        <div><label class="f" for="gSub">Debajo de la marca</label><input type="text" id="gSub" value="Hecho en Ecuador"></div>
+        <div><label class="f" for="gFootT">Mensaje final</label><input type="text" id="gFootT" value="Gracias por confiar en nosotros"></div>
+      </div>
+      <div class="grid">
+        <div><label class="f" for="gFootS">Segunda línea</label><input type="text" id="gFootS" value="Revisa tu prenda al recibirla."></div>
+        <div><label class="f" for="gTik">Tu usuario de TikTok</label><input type="text" id="gTik" value="@tabo.5930"></div>
       </div>
       <div class="grid">
         <div><label class="f" for="gW">Ancho (mm)</label><input type="number" id="gW" min="50" max="108" value="100"></div>
-        <div><label class="f" for="gH">Alto (mm)</label><input type="number" id="gH" min="50" max="300" value="150"></div>
-        <div><label class="f" for="gCobrar">Cobrar al entregar $ (opcional)</label><input type="number" id="gCobrar" min="0" step="0.01" placeholder="Vacío = no mostrar"></div>
+        <div><label class="f" for="gH">Alto (mm)</label><input type="number" id="gH" min="75" max="300" value="150"></div>
       </div>
-      <div class="grid"><div><label class="f" for="gFoot">Mensaje final</label><input type="text" id="gFoot" value="Gracias por tu compra"></div></div>
       <div class="checks">
-        <label><input type="checkbox" id="gCed" checked> Cédula</label>
+        <label><input type="checkbox" id="rMostrarCed" checked> Mi cédula</label>
+        <label><input type="checkbox" id="gCed" checked> Cédula del cliente</label>
         <label><input type="checkbox" id="gNotas" checked> Notas</label>
-        <label><input type="checkbox" id="gValor"> Valor del pedido</label>
+        <label><input type="checkbox" id="gQR" checked> Código QR de TikTok</label>
       </div>
-      <label class="f" for="gScale">Tamaño de letra</label>
-      <input type="range" id="gScale" min="60" max="150" value="100">
     </div>
   </section>
 
@@ -183,7 +221,7 @@ var INV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRObh23AELq2-BNj7
 var PED_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRObh23AELq2-BNj7mOJQc_5FzQWTuVtHSuod2R0KP_egjU0CSTdY0G_6DgUH0xoCYI6orcAOMJo9iI/pub?gid=1780170729&single=true&output=csv";
 var CATALOGO = "https://bonillajared97-cpu.github.io/tabo-store/";
 var STORE_KEY = 'tabo-etiquetas';
-var inventario = [], grupos = [], qty = {}, picked = {};
+var inventario = [], grupos = [], qty = {}, picked = {}, opts = {};
 var mode = 'tag';
 
 function $(id){ return document.getElementById(id); }
@@ -217,7 +255,33 @@ function parseCSV(text){
 function tel(v){ v = String(v||''); return /^9\d{8}$/.test(v) ? '0' + v : v; }
 function ced(v){ v = String(v||''); return /^\d{9}$/.test(v) ? '0' + v : v; }
 
-var FIELDS = ['tPreset','tW','tH','tBrand','tExtra','tColor','tTalla','tPrecio','tQR','tScale','gFrom','gTel','gCity','gW','gH','gFoot','gCed','gNotas','gValor','gScale'];
+function ciudadDe(r){
+  var dir = r.direccion || '';
+  if(r.formaEntrega === 'A domicilio' && dir.indexOf(' - ') > -1){
+    var p = dir.split(' - ');
+    return { c: p[0].trim(), d: p.slice(1).join(' - ').trim() };
+  }
+  if(r.formaEntrega === 'Por motorista') return { c: 'Quito', d: dir };
+  var parts = dir.split(',');
+  if(parts.length > 1){
+    var last = parts[parts.length - 1].trim();
+    if(last && last.length <= 22 && !/\d/.test(last)) return { c: last, d: parts.slice(0, -1).join(',').trim() };
+  }
+  return { c: '', d: dir };
+}
+
+function limpiarNotas(n){
+  return String(n || '').replace(/\[[^\]]*\]/g, '').replace('Registrada por Claude a pedido del usuario', '').trim();
+}
+
+function fechaCorta(f){
+  var p = String(f || '').split(' ')[0].split('/');
+  if(p.length !== 3) return p.join('/');
+  return ('0' + p[0]).slice(-2) + '/' + ('0' + p[1]).slice(-2) + '/' + p[2];
+}
+
+var FIELDS = ['tPreset','tW','tH','tBrand','tExtra','tColor','tTalla','tPrecio','tQR','tScale',
+  'rNombre','rCed','rTel','rDir','rCiudad','rMostrarCed','gMarca','gSub','gFootT','gFootS','gTik','gW','gH','gCed','gNotas','gQR'];
 function guardar(){
   var o = {};
   FIELDS.forEach(function(id){ var el = $(id); o[id] = el.type === 'checkbox' ? el.checked : el.value; });
@@ -240,23 +304,43 @@ function renderInv(){
 
 function agrupar(rows){
   var map = {}, order = [];
-  rows.forEach(function(r){
+  rows.forEach(function(r, idx){
     if(!r.fecha || !r.cantidad || r.estado === 'Cancelado') return;
     var key = [r.nombre, r.telefono, r.direccion, r.formaEntrega, r.fecha.split(' ')[0]].join('|');
-    if(!map[key]){ map[key] = { r: r, items: [], ids: [], total: 0 }; order.push(key); }
-    map[key].items.push(r.cantidad + ' x ' + r.producto + ' - ' + r.variante);
-    if(r.id) map[key].ids.push(r.id);
-    map[key].total += parseFloat(String(r.total || '').replace(',', '.')) || 0;
+    if(!map[key]){ map[key] = { r: r, num: ('000' + (idx + 1)).slice(-4), items: [], ids: [], total: 0, apartado: false, notas: [] }; order.push(key); }
+    var g = map[key];
+    g.items.push({ t: r.producto + ' · ' + r.variante, q: parseInt(r.cantidad, 10) || 1 });
+    if(r.id) g.ids.push(r.id);
+    if(r.estado === 'Apartado') g.apartado = true;
+    var n = limpiarNotas(r.notas);
+    if(n && g.notas.indexOf(n) === -1) g.notas.push(n);
+    g.total += parseFloat(String(r.total || '').replace(',', '.')) || 0;
   });
   return order.reverse().map(function(k){ return map[k]; });
+}
+
+function optsDe(i){
+  if(!opts[i]) opts[i] = { ciudad: ciudadDe(grupos[i].r).c, pago: grupos[i].apartado ? 'nada' : 'pagado', monto: '' };
+  return opts[i];
 }
 
 function renderOrd(){
   if(!grupos.length){ $('ordList').innerHTML = '<div class="row">Todavía no hay pedidos. Puedes escribir una guía a mano abajo.</div>'; return; }
   $('ordList').innerHTML = grupos.map(function(g, i){
-    return '<label class="row" style="cursor:pointer;"><input type="checkbox" data-g="' + i + '"' + (picked[i] ? ' checked' : '') + '>'
-      + '<span class="grow"><b>' + esc(g.r.nombre || 'Sin nombre') + '</b><div class="small">' + esc(g.items.join(' · ')) + '</div>'
-      + '<div class="small">' + esc(g.r.fecha) + ' · ' + esc(g.r.estado || 'Pendiente') + '</div></span></label>';
+    var html = '<div class="ord"><label class="row"><input type="checkbox" data-g="' + i + '"' + (picked[i] ? ' checked' : '') + '>'
+      + '<span class="grow"><b>' + esc(g.r.nombre || 'Sin nombre') + '</b><div class="small">' + esc(g.items.map(function(x){ return x.q + ' x ' + x.t; }).join(' · ')) + '</div>'
+      + '<div class="small">' + esc(g.r.fecha) + ' · ' + esc(g.r.estado || 'Pendiente') + ' · $' + g.total.toFixed(2) + '</div></span></label>';
+    if(picked[i]){
+      var o = optsDe(i);
+      html += '<div class="opts">'
+        + '<div><label class="f">Ciudad de destino</label><input type="text" data-oc="' + i + '" value="' + esc(o.ciudad) + '" placeholder="Escribe la ciudad"></div>'
+        + '<div><label class="f">Pago</label><select data-op="' + i + '">'
+        + [['pagado','Pagado'],['cobrar','Cobrar al entregar'],['nada','No mostrar']].map(function(p){ return '<option value="' + p[0] + '"' + (o.pago === p[0] ? ' selected' : '') + '>' + p[1] + '</option>'; }).join('')
+        + '</select></div>'
+        + '<div><label class="f">Monto a cobrar $</label><input type="number" min="0" step="0.01" data-om="' + i + '" value="' + esc(o.monto) + '" placeholder="Solo si cobras"></div>'
+        + '</div>';
+    }
+    return html + '</div>';
   }).join('');
 }
 
@@ -278,6 +362,15 @@ function fit(el, base){
 
 function num(id, def){ var v = parseFloat($(id).value); return v > 0 ? v : def; }
 
+function addQR(el, text, size){
+  var q = document.createElement('div');
+  q.className = 'qr';
+  if(size){ q.style.width = size + 'mm'; q.style.height = size + 'mm'; }
+  new QRCode(q, { text: text, width: 256, height: 256, correctLevel: QRCode.CorrectLevel.M });
+  el.appendChild(q);
+  return q;
+}
+
 function buildTags(box){
   var w = Math.min(num('tW', 50), 108), h = num('tH', 30), total = 0;
   var vertical = h >= w * 0.85;
@@ -292,12 +385,7 @@ function buildTags(box){
       if($('tPrecio').checked) info += '<div class="price">$' + (parseFloat(r.precio) || 0).toFixed(2) + '</div>';
       if($('tExtra').value.trim()) info += '<div class="extra">' + esc($('tExtra').value.trim()) + '</div>';
       el.innerHTML = '<div class="info"' + (vertical ? ' style="flex:0 0 auto;"' : '') + '>' + info + '</div>';
-      if($('tQR').checked && window.QRCode){
-        var q = document.createElement('div');
-        q.className = 'qr'; q.style.width = qrSize + 'mm'; q.style.height = qrSize + 'mm';
-        new QRCode(q, { text: CATALOGO, width: 256, height: 256, correctLevel: QRCode.CorrectLevel.M });
-        el.appendChild(q);
-      }
+      if($('tQR').checked && window.QRCode) addQR(el, CATALOGO, qrSize);
       box.appendChild(el);
       fit(el, base);
       total++;
@@ -306,35 +394,89 @@ function buildTags(box){
   return { n: total, w: w, h: h };
 }
 
-function buildGuides(box){
-  var w = Math.min(num('gW', 100), 108), h = num('gH', 150), total = 0;
-  var base = Math.min(w / 24, h / 34) * (num('gScale', 100) / 100);
+function datosGuias(){
   var list = [];
   grupos.forEach(function(g, i){
     if(!picked[i]) return;
-    list.push({ nombre: g.r.nombre, tel: tel(g.r.telefono), ced: ced(g.r.cedula), entrega: g.r.formaEntrega, dir: g.r.direccion, items: g.items, notas: g.r.notas, total: g.total });
+    var o = optsDe(i), loc = ciudadDe(g.r);
+    var dir = loc.c ? loc.d : g.r.direccion;
+    list.push({ num: g.num, fecha: fechaCorta(g.r.fecha), nombre: g.r.nombre, tel: tel(g.r.telefono), ced: ced(g.r.cedula),
+      entrega: g.r.formaEntrega, ciudad: o.ciudad.trim(), dir: dir, items: g.items, notas: g.notas.join(' · '), pago: o.pago, monto: o.monto });
   });
   if($('gManualOn').checked && $('mNombre').value.trim()){
-    list.push({ nombre: $('mNombre').value, tel: $('mTel').value, ced: $('mCed').value, entrega: $('mEnt').value, dir: $('mDir').value, items: $('mCont').value ? [$('mCont').value] : [], notas: $('mNotas').value, total: 0 });
+    var hoy = new Date();
+    list.push({ num: '', fecha: ('0' + hoy.getDate()).slice(-2) + '/' + ('0' + (hoy.getMonth() + 1)).slice(-2) + '/' + hoy.getFullYear(),
+      nombre: $('mNombre').value, tel: $('mTel').value, ced: $('mCed').value, entrega: $('mEnt').value, ciudad: $('mCiudad').value.trim(), dir: $('mDir').value,
+      items: $('mCont').value ? [{ t: $('mCont').value, q: parseInt($('mCant').value, 10) || 1 }] : [], notas: $('mNotas').value, pago: $('mPago').value, monto: $('mMonto').value });
   }
-  var cobrar = parseFloat($('gCobrar').value);
-  list.forEach(function(o){
+  return list;
+}
+
+function buildGuides(box){
+  var w = Math.min(num('gW', 100), 108), h = num('gH', 150), total = 0;
+  var escala = Math.min(w / 100, (h - 0.4) / 149.4);
+  var v = function(id){ return $(id).value.trim(); };
+  datosGuias().forEach(function(o){
     var el = makeLabel('guide', w, h);
-    var html = '<div class="brand">' + esc($('gFrom').value) + '</div>'
-      + '<div class="from">Remitente: ' + esc($('gFrom').value) + ' · ' + esc($('gTel').value) + ' · ' + esc($('gCity').value) + '</div><hr>'
-      + '<div class="k">Para</div><div class="to">' + esc(o.nombre) + '</div>';
-    if(o.tel) html += '<div><b>Tel:</b> ' + esc(o.tel) + '</div>';
-    if($('gCed').checked && o.ced) html += '<div><b>C.I.:</b> ' + esc(o.ced) + '</div>';
-    if(o.entrega) html += '<div class="entrega">' + esc(o.entrega) + '</div>';
-    if(o.dir) html += '<div class="k">Dirección</div><div class="addr">' + esc(o.dir) + '</div>';
-    if(o.items.length) html += '<hr><div class="k">Contenido</div>' + o.items.map(function(t){ return '<div>' + esc(t) + '</div>'; }).join('');
-    if($('gValor').checked && o.total) html += '<div><b>Valor:</b> $' + o.total.toFixed(2) + '</div>';
-    if($('gNotas').checked && o.notas) html += '<div style="margin-top:1.5mm;"><b>Notas:</b> ' + esc(o.notas) + '</div>';
-    if(cobrar > 0) html += '<div class="cobrar">COBRAR: $' + cobrar.toFixed(2) + '</div>';
-    if($('gFoot').value.trim()) html += '<div class="foot">' + esc($('gFoot').value.trim()) + '</div>';
-    el.innerHTML = html;
+    var f = document.createElement('div');
+    f.className = 'fit';
+
+    var rem = '<b>Remitente:</b> ' + esc(v('rNombre') || 'TABO Store');
+    if($('rMostrarCed').checked && v('rCed')) rem += ' · C.I. ' + esc(v('rCed'));
+    var lugar = [v('rDir'), v('rCiudad')].filter(Boolean).join(', ');
+    var linea2 = [lugar, v('rTel') ? 'Tel. ' + v('rTel') : ''].filter(Boolean).join(' · ');
+    if(linea2) rem += '<br>' + esc(linea2);
+
+    var html = '<div class="top"><span>' + (o.num ? 'Pedido <b>#' + esc(o.num) + '</b>' : '') + '</span><span>' + esc(o.fecha) + '</span></div>'
+      + '<div class="brand">' + esc(v('gMarca')) + '</div>'
+      + (v('gSub') ? '<div class="sub">' + esc(v('gSub')) + '</div>' : '')
+      + '<div class="from">' + rem + '</div>'
+      + '<div class="k">Para</div><div class="name">' + esc(o.nombre) + '</div>';
+
+    var datos = [];
+    if(o.tel) datos.push('<b>Tel:</b> ' + esc(o.tel));
+    if($('gCed').checked && o.ced) datos.push('<b>C.I.:</b> ' + esc(o.ced));
+    if(datos.length) html += '<div class="data">' + datos.join(' &nbsp; ') + '</div>';
+
+    html += '<div class="dest"><div class="ent"><span>' + esc(o.entrega || 'Envío') + '</span><span>Destino</span></div>'
+      + (o.ciudad ? '<div class="city">' + esc(o.ciudad) + '</div>' : '')
+      + '<div class="dir">' + esc(o.dir) + '</div></div>';
+
+    if(o.items.length){
+      var unidades = o.items.reduce(function(s, x){ return s + x.q; }, 0);
+      html += '<div class="cont"><div class="k">Contenido · ' + unidades + (unidades === 1 ? ' prenda' : ' prendas') + '</div>'
+        + o.items.map(function(x){ return '<div class="item"><span>' + esc(x.t) + '</span><b>x ' + x.q + '</b></div>'; }).join('')
+        + '</div>';
+    }
+    if($('gNotas').checked && o.notas) html += '<div class="notes"><b>Notas:</b> ' + esc(o.notas) + '</div>';
+
+    var monto = parseFloat(o.monto);
+    if(o.pago === 'cobrar' && monto > 0) html += '<div class="pay cod">COBRAR $' + monto.toFixed(2) + '</div>';
+    else if(o.pago === 'pagado') html += '<div class="pay">PAGADO</div>';
+
+    var texto = [];
+    if(v('gFootS')) texto.push(esc(v('gFootS')));
+    if(v('gTik')) texto.push(($('gQR').checked ? 'Escanea y síguenos' : 'Síguenos') + ' en TikTok ' + esc(v('gTik')));
+    html += '<div class="bottom"><div class="t">' + (v('gFootT') ? '<b>' + esc(v('gFootT')) + '</b>' : '') + texto.join('<br>') + '</div></div>';
+
+    f.innerHTML = html;
+    if($('gQR').checked && v('gTik') && window.QRCode){
+      var pie = f.querySelector('.bottom');
+      var q = addQR(pie, 'https://www.tiktok.com/@' + v('gTik').replace(/^@/, ''));
+      pie.insertBefore(q, pie.firstChild);
+    }
+    el.appendChild(f);
     box.appendChild(el);
-    fit(el, base);
+
+    // Si el contenido es muy largo, se reduce todo para que quepa en una sola etiqueta
+    var r = 1;
+    for(var n = 0; n < 12 && f.scrollHeight > f.clientHeight + 1; n++){
+      r *= Math.max(0.85, f.clientHeight / f.scrollHeight);
+      f.style.width = (100 / r) + 'mm';
+      f.style.height = (149.4 / r) + 'mm';
+    }
+    f.style.transform = 'scale(' + (escala * r) + ')';
+    f.style.marginBottom = (r < 1 || escala < 1) ? '-' + (149.4 / r) + 'mm' : '0';
     total++;
   });
   return { n: total, w: w, h: h };
@@ -363,7 +505,10 @@ function setMode(m){
 
 $('tabTag').addEventListener('click', function(){ setMode('tag'); });
 $('tabGuide').addEventListener('click', function(){ setMode('guide'); });
-$('printBtn').addEventListener('click', function(){ window.print(); });
+$('printBtn').addEventListener('click', function(){
+  var listo = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  listo.then(function(){ render(); setTimeout(function(){ window.print(); }, 150); });
+});
 $('qtyStock').addEventListener('click', function(){ inventario.forEach(function(r, i){ qty[i] = parseInt(r.stock, 10) || 0; }); renderInv(); render(); });
 $('qtyOne').addEventListener('click', function(){ inventario.forEach(function(r, i){ qty[i] = 1; }); renderInv(); render(); });
 $('qtyZero').addEventListener('click', function(){ qty = {}; renderInv(); render(); });
@@ -375,9 +520,12 @@ $('tPreset').addEventListener('change', function(){
 
 var timer = null;
 function onChange(e){
-  var t = e.target;
-  if(t.dataset && t.dataset.i !== undefined) qty[t.dataset.i] = Math.max(0, Math.min(500, parseInt(t.value, 10) || 0));
-  if(t.dataset && t.dataset.g !== undefined) picked[t.dataset.g] = t.checked;
+  var t = e.target, d = t.dataset || {};
+  if(d.i !== undefined) qty[d.i] = Math.max(0, Math.min(500, parseInt(t.value, 10) || 0));
+  if(d.g !== undefined && picked[d.g] !== t.checked){ picked[d.g] = t.checked; renderOrd(); }
+  if(d.oc !== undefined) optsDe(d.oc).ciudad = t.value;
+  if(d.op !== undefined) optsDe(d.op).pago = t.value;
+  if(d.om !== undefined){ optsDe(d.om).monto = t.value; if(parseFloat(t.value) > 0 && optsDe(d.om).pago !== 'cobrar'){ optsDe(d.om).pago = 'cobrar'; var s = document.querySelector('select[data-op="' + d.om + '"]'); if(s) s.value = 'cobrar'; } }
   $('manualBox').hidden = !$('gManualOn').checked;
   clearTimeout(timer);
   timer = setTimeout(function(){ guardar(); render(); }, 200);
@@ -387,6 +535,7 @@ document.querySelector('main').addEventListener('change', onChange);
 
 restaurar();
 render();
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(render);
 
 function get(url){ return fetch(url + '&x=' + Date.now(), { cache: 'no-store' }).then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }); }
 
