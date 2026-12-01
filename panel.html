@@ -172,7 +172,8 @@
   <div class="logo-dot">T</div>
   <span class="word">TABO</span>
   <span class="sub">Panel de pedidos</span>
-  <button class="refresh-btn" onclick="location.reload()">↻ Actualizar</button>
+  <a class="refresh-btn" href="etiquetas.html" style="text-decoration:none;">🖨 Etiquetas</a>
+  <button class="refresh-btn" style="margin-left:0;" onclick="location.reload()">↻ Actualizar</button>
 </header>
 
 <main>
@@ -294,13 +295,26 @@ function tipoStep(tipo){ return tipo === 'combo' ? 2 : 1; }
 function tipoMin(tipo){ if(tipo === 'combo') return 2; if(tipo === 'mayor') return 6; return 1; }
 
 function parseCSV(text){
-  var lines = text.replace(/\r/g,"").split("\n").filter(function(l){ return l.trim().length; });
-  var headers = lines[0].split(",").map(function(h){ return h.trim(); });
-  return lines.slice(1).map(function(line){
-    var cells = line.split(",");
-    var row = {};
-    headers.forEach(function(h, i){ row[h] = (cells[i]||"").trim(); });
-    return row;
+  var out = [], row = [], cell = '', q = false;
+  for(var i = 0; i < text.length; i++){
+    var c = text[i];
+    if(q){
+      if(c === '"'){ if(text[i+1] === '"'){ cell += '"'; i++; } else q = false; }
+      else cell += c;
+    } else if(c === '"') q = true;
+    else if(c === ','){ row.push(cell); cell = ''; }
+    else if(c === '\n'){ row.push(cell); out.push(row); row = []; cell = ''; }
+    else if(c !== '\r') cell += c;
+  }
+  if(cell !== '' || row.length){ row.push(cell); out.push(row); }
+  out = out.filter(function(r){ return r.some(function(v){ return v.trim() !== ''; }); });
+  if(!out.length) return [];
+  var headers = out[0].map(function(h){ return h.replace(/^﻿/, '').trim(); });
+  if(headers.indexOf('variante') === 1) headers[0] = 'producto';
+  return out.slice(1).map(function(cells){
+    var o = {};
+    headers.forEach(function(h, i){ o[h] = (cells[i] || '').trim(); });
+    return o;
   });
 }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -715,6 +729,7 @@ function render(rows){
       + (hasId ? '<div class="estado-row">' + estadoBtns + '</div>' : '<div class="manual-hint">Pedido antiguo, sin estado editable.</div>')
       + '<div class="actions-row">'
       +   '<a class="wa-link" href="' + waLink + '" target="_blank" rel="noopener">💬 Escribirle por WhatsApp</a>'
+      +   (hasId ? '<a class="wa-link" style="background:var(--gold);color:#0B0A08;" href="etiquetas.html?id=' + encodeURIComponent(r.id) + '">🖨 Imprimir guía</a>' : '')
       + '</div>'
       + '</div>';
   }).join('');

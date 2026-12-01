@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Etiquetas y Guías TABO</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style id="pageSize"></style>
+<style>
+  :root{--gold:#D4AF37;--accent:#0E7A55;--bg:#FAF9F6;--surface:#FFFFFF;--surface-2:#F1EFE8;--ink:#1A1712;--muted:#6B6459;--border:rgba(26,23,18,.12);color-scheme:light;}
+  @media (prefers-color-scheme: dark){:root{--accent:#38B884;--bg:#14120F;--surface:#1E1B17;--surface-2:#262219;--ink:#F2EEE4;--muted:#A69C8C;--border:rgba(255,255,255,.12);color-scheme:dark;}}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif;}
+  header.top{background:#0B0A08;border-bottom:2px solid var(--gold);padding:14px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .logo-dot{width:30px;height:30px;border-radius:8px;background:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:800;color:#0B0A08;font-family:'Manrope',sans-serif;}
+  header.top .word{color:#fff;font-weight:800;font-size:17px;font-family:'Manrope',sans-serif;}
+  header.top .sub{color:var(--gold);font-size:13px;}
+  header.top a{margin-left:auto;border:1px solid var(--gold);color:var(--gold);border-radius:8px;padding:6px 12px;font-size:12.5px;text-decoration:none;}
+  main{max-width:860px;margin:0 auto;padding:18px 16px 60px;}
+  .tabs{display:flex;gap:8px;margin-bottom:16px;}
+  .tab{flex:1;padding:11px 8px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer;}
+  .tab.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px;}
+  h2{font-family:'Manrope',sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent);margin:0 0 12px;}
+  label.f{display:block;font-size:12.5px;color:var(--muted);margin:0 0 4px;}
+  input[type=text],input[type=number],select{width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--ink);font-size:14px;font-family:inherit;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:10px;}
+  .grid > div{min-width:0;}
+  .checks{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 10px;font-size:14px;}
+  .checks label{display:flex;align-items:center;gap:6px;cursor:pointer;}
+  .checks input{width:18px;height:18px;accent-color:var(--accent);}
+  input[type=range]{width:100%;accent-color:var(--accent);}
+  .btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+  .btn{padding:8px 12px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:var(--ink);font-size:12.5px;cursor:pointer;}
+  .list{max-height:320px;overflow:auto;border:1px solid var(--border);border-radius:10px;}
+  .row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px solid var(--border);font-size:13.5px;}
+  .row:last-child{border-bottom:none;}
+  .row .grow{flex:1;min-width:0;}
+  .row .small{color:var(--muted);font-size:12px;}
+  .row input[type=number]{width:72px;text-align:center;}
+  .row input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);flex-shrink:0;}
+  .print-btn{width:100%;padding:15px;border:none;border-radius:12px;background:var(--accent);color:#fff;font-size:16px;font-weight:700;cursor:pointer;}
+  .print-btn:disabled{opacity:.5;cursor:default;}
+  .hint{font-size:12.5px;color:var(--muted);line-height:1.6;margin:10px 0 0;}
+  .preview-wrap{overflow-x:auto;}
+  #labels{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
+
+  .label{background:#fff;color:#000;border:1px dashed #999;overflow:hidden;font-family:'IBM Plex Sans',Arial,sans-serif;line-height:1.22;display:flex;flex-direction:column;flex-shrink:0;}
+  .label b,.label .brand{font-family:'Manrope',Arial,sans-serif;}
+  .tag{padding:1.6mm 2mm;flex-direction:row;align-items:center;gap:1.5mm;}
+  .tag.vertical{flex-direction:column;justify-content:center;text-align:center;}
+  .tag .info{flex:1;min-width:0;display:flex;flex-direction:column;}
+  .tag .brand{font-weight:800;font-size:1.5em;letter-spacing:.04em;}
+  .tag .talla{font-weight:800;font-size:1.9em;font-family:'Manrope',Arial,sans-serif;}
+  .tag .price{font-weight:800;font-size:1.45em;}
+  .tag .extra{font-size:.85em;}
+  .qr{flex-shrink:0;}
+  .qr img,.qr canvas{width:100% !important;height:100% !important;}
+  .guide{padding:4mm;}
+  .guide .brand{font-weight:800;font-size:1.6em;letter-spacing:.04em;}
+  .guide .from{font-size:.85em;}
+  .guide hr{border:none;border-top:.5mm solid #000;margin:2mm 0;width:100%;}
+  .guide .k{font-size:.75em;font-weight:600;text-transform:uppercase;letter-spacing:.05em;}
+  .guide .to{font-weight:800;font-size:1.55em;font-family:'Manrope',Arial,sans-serif;}
+  .guide .addr{font-size:1.2em;font-weight:600;}
+  .guide .entrega{border:.5mm solid #000;padding:1.2mm 2mm;font-weight:800;text-transform:uppercase;text-align:center;margin:2mm 0;}
+  .guide .cobrar{border:.8mm solid #000;padding:2mm;font-weight:800;font-size:1.5em;text-align:center;margin-top:auto;}
+  .guide .foot{margin-top:auto;font-size:.75em;text-align:center;}
+  .guide .cobrar + .foot{margin-top:1.5mm;}
+
+  @media print{
+    html,body{background:#fff !important;margin:0;padding:0;}
+    .noprint{display:none !important;}
+    main{max-width:none;margin:0;padding:0;}
+    .preview-wrap{overflow:visible;}
+    #labels{display:block;margin:0;}
+    .label{border:none;break-after:page;page-break-after:always;}
+    .label:last-child{break-after:auto;page-break-after:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header class="top noprint">
+  <div class="logo-dot">T</div>
+  <span class="word">TABO</span>
+  <span class="sub">Etiquetas y guías</span>
+  <a href="panel.html">← Volver al Panel</a>
+</header>
+
+<main>
+  <div class="tabs noprint">
+    <button class="tab active" type="button" id="tabTag">Etiquetas de prenda</button>
+    <button class="tab" type="button" id="tabGuide">Guías de envío</button>
+  </div>
+
+  <section class="noprint" id="secTag">
+    <div class="card">
+      <h2>1. Cuántas imprimir</h2>
+      <div class="btns">
+        <button class="btn" type="button" id="qtyStock">Una por cada prenda en stock</button>
+        <button class="btn" type="button" id="qtyOne">Una de cada color y talla</button>
+        <button class="btn" type="button" id="qtyZero">Limpiar</button>
+      </div>
+      <div class="list" id="invList"><div class="row">Cargando inventario...</div></div>
+    </div>
+    <div class="card">
+      <h2>2. Diseño</h2>
+      <div class="grid">
+        <div><label class="f" for="tPreset">Tamaño</label>
+          <select id="tPreset"><option value="50x30">5 × 3 cm</option><option value="60x40">6 × 4 cm</option><option value="100x50">10 × 5 cm</option><option value="100x150">10 × 15 cm</option><option value="custom">Personalizado</option></select></div>
+        <div><label class="f" for="tW">Ancho (mm)</label><input type="number" id="tW" min="20" max="108" value="50"></div>
+        <div><label class="f" for="tH">Alto (mm)</label><input type="number" id="tH" min="15" max="300" value="30"></div>
+      </div>
+      <div class="grid">
+        <div><label class="f" for="tBrand">Nombre de la marca</label><input type="text" id="tBrand" value="TABO"></div>
+        <div><label class="f" for="tExtra">Texto extra (opcional)</label><input type="text" id="tExtra" value="" placeholder="Ej. Hecho en Ecuador"></div>
+      </div>
+      <div class="checks">
+        <label><input type="checkbox" id="tColor" checked> Color</label>
+        <label><input type="checkbox" id="tTalla" checked> Talla</label>
+        <label><input type="checkbox" id="tPrecio"> Precio</label>
+        <label><input type="checkbox" id="tQR" checked> Código QR del catálogo</label>
+      </div>
+      <label class="f" for="tScale">Tamaño de letra</label>
+      <input type="range" id="tScale" min="60" max="160" value="100">
+    </div>
+  </section>
+
+  <section class="noprint" id="secGuide" hidden>
+    <div class="card">
+      <h2>1. Qué pedidos imprimir</h2>
+      <div class="list" id="ordList"><div class="row">Cargando pedidos...</div></div>
+      <div class="checks" style="margin-top:12px;"><label><input type="checkbox" id="gManualOn"> Añadir una guía escrita a mano</label></div>
+      <div id="manualBox" hidden>
+        <div class="grid">
+          <div><label class="f" for="mNombre">Nombre</label><input type="text" id="mNombre"></div>
+          <div><label class="f" for="mTel">Teléfono</label><input type="text" id="mTel"></div>
+          <div><label class="f" for="mCed">Cédula</label><input type="text" id="mCed"></div>
+          <div><label class="f" for="mEnt">Entrega</label><select id="mEnt"><option>Oficina Servientrega</option><option>A domicilio</option><option>Por motorista</option></select></div>
+        </div>
+        <div class="grid">
+          <div><label class="f" for="mDir">Dirección u oficina</label><input type="text" id="mDir"></div>
+          <div><label class="f" for="mCont">Contenido</label><input type="text" id="mCont" placeholder="Ej. 1 x Chaqueta TABO Vino M"></div>
+          <div><label class="f" for="mNotas">Notas</label><input type="text" id="mNotas"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>2. Diseño</h2>
+      <div class="grid">
+        <div><label class="f" for="gFrom">Remitente</label><input type="text" id="gFrom" value="TABO Store"></div>
+        <div><label class="f" for="gTel">Tu teléfono</label><input type="text" id="gTel" value="0979805503"></div>
+        <div><label class="f" for="gCity">Tu ciudad</label><input type="text" id="gCity" value="Quito"></div>
+      </div>
+      <div class="grid">
+        <div><label class="f" for="gW">Ancho (mm)</label><input type="number" id="gW" min="50" max="108" value="100"></div>
+        <div><label class="f" for="gH">Alto (mm)</label><input type="number" id="gH" min="50" max="300" value="150"></div>
+        <div><label class="f" for="gCobrar">Cobrar al entregar $ (opcional)</label><input type="number" id="gCobrar" min="0" step="0.01" placeholder="Vacío = no mostrar"></div>
+      </div>
+      <div class="grid"><div><label class="f" for="gFoot">Mensaje final</label><input type="text" id="gFoot" value="Gracias por tu compra"></div></div>
+      <div class="checks">
+        <label><input type="checkbox" id="gCed" checked> Cédula</label>
+        <label><input type="checkbox" id="gNotas" checked> Notas</label>
+        <label><input type="checkbox" id="gValor"> Valor del pedido</label>
+      </div>
+      <label class="f" for="gScale">Tamaño de letra</label>
+      <input type="range" id="gScale" min="60" max="150" value="100">
+    </div>
+  </section>
+
+  <div class="card noprint">
+    <button class="print-btn" type="button" id="printBtn" disabled>Imprimir</button>
+    <p class="hint">En la ventana de impresión elige la impresora <b>4BARCODE 4B-2064B</b>, márgenes <b>Ninguno</b>, escala <b>100</b> y sin encabezados ni pies de página. El tamaño de papel de la impresora debe ser el mismo de tu etiqueta.</p>
+  </div>
+
+  <div class="preview-wrap"><div id="labels"></div></div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+var INV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRObh23AELq2-BNj7mOJQc_5FzQWTuVtHSuod2R0KP_egjU0CSTdY0G_6DgUH0xoCYI6orcAOMJo9iI/pub?gid=0&single=true&output=csv";
+var PED_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRObh23AELq2-BNj7mOJQc_5FzQWTuVtHSuod2R0KP_egjU0CSTdY0G_6DgUH0xoCYI6orcAOMJo9iI/pub?gid=1780170729&single=true&output=csv";
+var CATALOGO = "https://bonillajared97-cpu.github.io/tabo-store/";
+var STORE_KEY = 'tabo-etiquetas';
+var inventario = [], grupos = [], qty = {}, picked = {};
+var mode = 'tag';
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+function parseCSV(text){
+  var out = [], row = [], cell = '', q = false;
+  for(var i = 0; i < text.length; i++){
+    var c = text[i];
+    if(q){
+      if(c === '"'){ if(text[i+1] === '"'){ cell += '"'; i++; } else q = false; }
+      else cell += c;
+    } else if(c === '"') q = true;
+    else if(c === ','){ row.push(cell); cell = ''; }
+    else if(c === '\n'){ row.push(cell); out.push(row); row = []; cell = ''; }
+    else if(c !== '\r') cell += c;
+  }
+  if(cell !== '' || row.length){ row.push(cell); out.push(row); }
+  out = out.filter(function(r){ return r.some(function(v){ return v.trim() !== ''; }); });
+  if(!out.length) return [];
+  var headers = out[0].map(function(h){ return h.replace(/^﻿/, '').trim(); });
+  if(headers.indexOf('variante') === 1) headers[0] = 'producto';
+  return out.slice(1).map(function(cells){
+    var o = {};
+    headers.forEach(function(h, i){ o[h] = (cells[i] || '').trim(); });
+    return o;
+  });
+}
+
+// Google Sheets quita el cero inicial de teléfonos y cédulas
+function tel(v){ v = String(v||''); return /^9\d{8}$/.test(v) ? '0' + v : v; }
+function ced(v){ v = String(v||''); return /^\d{9}$/.test(v) ? '0' + v : v; }
+
+var FIELDS = ['tPreset','tW','tH','tBrand','tExtra','tColor','tTalla','tPrecio','tQR','tScale','gFrom','gTel','gCity','gW','gH','gFoot','gCed','gNotas','gValor','gScale'];
+function guardar(){
+  var o = {};
+  FIELDS.forEach(function(id){ var el = $(id); o[id] = el.type === 'checkbox' ? el.checked : el.value; });
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(o)); } catch(e){}
+}
+function restaurar(){
+  var o = null;
+  try { o = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch(e){}
+  if(!o) return;
+  FIELDS.forEach(function(id){ if(o[id] === undefined) return; var el = $(id); if(el.type === 'checkbox') el.checked = o[id]; else el.value = o[id]; });
+}
+
+function renderInv(){
+  if(!inventario.length){ $('invList').innerHTML = '<div class="row">No hay productos en el inventario.</div>'; return; }
+  $('invList').innerHTML = inventario.map(function(r, i){
+    return '<div class="row"><div class="grow"><b>' + esc(r.variante) + '</b><div class="small">' + esc(r.stock || 0) + ' en stock</div></div>'
+      + '<input type="number" min="0" max="500" id="q' + i + '" data-i="' + i + '" value="' + (qty[i] || 0) + '" aria-label="Cantidad de ' + esc(r.variante) + '"></div>';
+  }).join('');
+}
+
+function agrupar(rows){
+  var map = {}, order = [];
+  rows.forEach(function(r){
+    if(!r.fecha || !r.cantidad || r.estado === 'Cancelado') return;
+    var key = [r.nombre, r.telefono, r.direccion, r.formaEntrega, r.fecha.split(' ')[0]].join('|');
+    if(!map[key]){ map[key] = { r: r, items: [], ids: [], total: 0 }; order.push(key); }
+    map[key].items.push(r.cantidad + ' x ' + r.producto + ' - ' + r.variante);
+    if(r.id) map[key].ids.push(r.id);
+    map[key].total += parseFloat(String(r.total || '').replace(',', '.')) || 0;
+  });
+  return order.reverse().map(function(k){ return map[k]; });
+}
+
+function renderOrd(){
+  if(!grupos.length){ $('ordList').innerHTML = '<div class="row">Todavía no hay pedidos. Puedes escribir una guía a mano abajo.</div>'; return; }
+  $('ordList').innerHTML = grupos.map(function(g, i){
+    return '<label class="row" style="cursor:pointer;"><input type="checkbox" data-g="' + i + '"' + (picked[i] ? ' checked' : '') + '>'
+      + '<span class="grow"><b>' + esc(g.r.nombre || 'Sin nombre') + '</b><div class="small">' + esc(g.items.join(' · ')) + '</div>'
+      + '<div class="small">' + esc(g.r.fecha) + ' · ' + esc(g.r.estado || 'Pendiente') + '</div></span></label>';
+  }).join('');
+}
+
+function makeLabel(cls, w, h){
+  var d = document.createElement('div');
+  d.className = 'label ' + cls;
+  d.style.width = w + 'mm';
+  d.style.height = (h - 0.4) + 'mm';
+  return d;
+}
+
+function fit(el, base){
+  var fs = base, n = 0;
+  el.style.fontSize = fs + 'mm';
+  while((el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1) && fs > 1.1 && n < 60){
+    fs *= 0.95; n++; el.style.fontSize = fs + 'mm';
+  }
+}
+
+function num(id, def){ var v = parseFloat($(id).value); return v > 0 ? v : def; }
+
+function buildTags(box){
+  var w = Math.min(num('tW', 50), 108), h = num('tH', 30), total = 0;
+  var vertical = h >= w * 0.85;
+  var base = Math.min(w, h * 1.5) / 15 * (num('tScale', 100) / 100);
+  var qrSize = vertical ? Math.min(w * 0.5, h * 0.32) : Math.min(h * 0.72, w * 0.36);
+  inventario.forEach(function(r, i){
+    for(var n = 0; n < (qty[i] || 0); n++){
+      var el = makeLabel('tag' + (vertical ? ' vertical' : ''), w, h);
+      var info = '<div class="brand">' + esc($('tBrand').value) + '</div>';
+      if($('tColor').checked) info += '<div>' + esc(r.color || r.variante) + '</div>';
+      if($('tTalla').checked) info += '<div class="talla">Talla ' + esc(r.talla || '') + '</div>';
+      if($('tPrecio').checked) info += '<div class="price">$' + (parseFloat(r.precio) || 0).toFixed(2) + '</div>';
+      if($('tExtra').value.trim()) info += '<div class="extra">' + esc($('tExtra').value.trim()) + '</div>';
+      el.innerHTML = '<div class="info"' + (vertical ? ' style="flex:0 0 auto;"' : '') + '>' + info + '</div>';
+      if($('tQR').checked && window.QRCode){
+        var q = document.createElement('div');
+        q.className = 'qr'; q.style.width = qrSize + 'mm'; q.style.height = qrSize + 'mm';
+        new QRCode(q, { text: CATALOGO, width: 256, height: 256, correctLevel: QRCode.CorrectLevel.M });
+        el.appendChild(q);
+      }
+      box.appendChild(el);
+      fit(el, base);
+      total++;
+    }
+  });
+  return { n: total, w: w, h: h };
+}
+
+function buildGuides(box){
+  var w = Math.min(num('gW', 100), 108), h = num('gH', 150), total = 0;
+  var base = Math.min(w / 24, h / 34) * (num('gScale', 100) / 100);
+  var list = [];
+  grupos.forEach(function(g, i){
+    if(!picked[i]) return;
+    list.push({ nombre: g.r.nombre, tel: tel(g.r.telefono), ced: ced(g.r.cedula), entrega: g.r.formaEntrega, dir: g.r.direccion, items: g.items, notas: g.r.notas, total: g.total });
+  });
+  if($('gManualOn').checked && $('mNombre').value.trim()){
+    list.push({ nombre: $('mNombre').value, tel: $('mTel').value, ced: $('mCed').value, entrega: $('mEnt').value, dir: $('mDir').value, items: $('mCont').value ? [$('mCont').value] : [], notas: $('mNotas').value, total: 0 });
+  }
+  var cobrar = parseFloat($('gCobrar').value);
+  list.forEach(function(o){
+    var el = makeLabel('guide', w, h);
+    var html = '<div class="brand">' + esc($('gFrom').value) + '</div>'
+      + '<div class="from">Remitente: ' + esc($('gFrom').value) + ' · ' + esc($('gTel').value) + ' · ' + esc($('gCity').value) + '</div><hr>'
+      + '<div class="k">Para</div><div class="to">' + esc(o.nombre) + '</div>';
+    if(o.tel) html += '<div><b>Tel:</b> ' + esc(o.tel) + '</div>';
+    if($('gCed').checked && o.ced) html += '<div><b>C.I.:</b> ' + esc(o.ced) + '</div>';
+    if(o.entrega) html += '<div class="entrega">' + esc(o.entrega) + '</div>';
+    if(o.dir) html += '<div class="k">Dirección</div><div class="addr">' + esc(o.dir) + '</div>';
+    if(o.items.length) html += '<hr><div class="k">Contenido</div>' + o.items.map(function(t){ return '<div>' + esc(t) + '</div>'; }).join('');
+    if($('gValor').checked && o.total) html += '<div><b>Valor:</b> $' + o.total.toFixed(2) + '</div>';
+    if($('gNotas').checked && o.notas) html += '<div style="margin-top:1.5mm;"><b>Notas:</b> ' + esc(o.notas) + '</div>';
+    if(cobrar > 0) html += '<div class="cobrar">COBRAR: $' + cobrar.toFixed(2) + '</div>';
+    if($('gFoot').value.trim()) html += '<div class="foot">' + esc($('gFoot').value.trim()) + '</div>';
+    el.innerHTML = html;
+    box.appendChild(el);
+    fit(el, base);
+    total++;
+  });
+  return { n: total, w: w, h: h };
+}
+
+function render(){
+  var box = $('labels');
+  box.innerHTML = '';
+  var res = mode === 'tag' ? buildTags(box) : buildGuides(box);
+  $('pageSize').textContent = '@page{size:' + res.w + 'mm ' + res.h + 'mm;margin:0;}';
+  var b = $('printBtn');
+  b.disabled = res.n === 0;
+  b.textContent = res.n === 0
+    ? (mode === 'tag' ? 'Elige cuántas etiquetas imprimir' : 'Elige al menos un pedido')
+    : 'Imprimir ' + res.n + (mode === 'tag' ? ' etiqueta' : ' guía') + (res.n > 1 ? 's' : '');
+}
+
+function setMode(m){
+  mode = m;
+  $('secTag').hidden = m !== 'tag';
+  $('secGuide').hidden = m !== 'guide';
+  $('tabTag').classList.toggle('active', m === 'tag');
+  $('tabGuide').classList.toggle('active', m === 'guide');
+  render();
+}
+
+$('tabTag').addEventListener('click', function(){ setMode('tag'); });
+$('tabGuide').addEventListener('click', function(){ setMode('guide'); });
+$('printBtn').addEventListener('click', function(){ window.print(); });
+$('qtyStock').addEventListener('click', function(){ inventario.forEach(function(r, i){ qty[i] = parseInt(r.stock, 10) || 0; }); renderInv(); render(); });
+$('qtyOne').addEventListener('click', function(){ inventario.forEach(function(r, i){ qty[i] = 1; }); renderInv(); render(); });
+$('qtyZero').addEventListener('click', function(){ qty = {}; renderInv(); render(); });
+$('tPreset').addEventListener('change', function(){
+  if(this.value === 'custom') return;
+  var p = this.value.split('x'); $('tW').value = p[0]; $('tH').value = p[1];
+});
+['tW','tH'].forEach(function(id){ $(id).addEventListener('input', function(){ $('tPreset').value = 'custom'; }); });
+
+var timer = null;
+function onChange(e){
+  var t = e.target;
+  if(t.dataset && t.dataset.i !== undefined) qty[t.dataset.i] = Math.max(0, Math.min(500, parseInt(t.value, 10) || 0));
+  if(t.dataset && t.dataset.g !== undefined) picked[t.dataset.g] = t.checked;
+  $('manualBox').hidden = !$('gManualOn').checked;
+  clearTimeout(timer);
+  timer = setTimeout(function(){ guardar(); render(); }, 200);
+}
+document.querySelector('main').addEventListener('input', onChange);
+document.querySelector('main').addEventListener('change', onChange);
+
+restaurar();
+render();
+
+function get(url){ return fetch(url + '&x=' + Date.now(), { cache: 'no-store' }).then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }); }
+
+get(INV_URL).then(function(t){ inventario = parseCSV(t).filter(function(r){ return r.variante; }); renderInv(); render(); })
+  .catch(function(e){ console.error(e); $('invList').innerHTML = '<div class="row">No se pudo cargar el inventario. Recarga la página.</div>'; });
+
+get(PED_URL).then(function(t){
+  grupos = agrupar(parseCSV(t));
+  var id = new URLSearchParams(location.search).get('id');
+  if(id){
+    grupos.forEach(function(g, i){ if(g.ids.indexOf(id) !== -1) picked[i] = true; });
+  }
+  renderOrd();
+  if(id) setMode('guide'); else render();
+}).catch(function(e){ console.error(e); $('ordList').innerHTML = '<div class="row">No se pudieron cargar los pedidos. Recarga la página.</div>'; });
+</script>
+</body>
+</html>
