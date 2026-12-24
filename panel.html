@@ -677,6 +677,12 @@ document.getElementById('manualBtn').addEventListener('click', function(){
   sendNext();
 });
 
+function notaLimpia(r){
+  var n = r.notas || '';
+  if(!(parseInt(r.cantidad, 10) > 0)) n = n.replace(/\s*\[VARIANTE NO ENCONTRADA EN INVENTARIO\]/g, '');
+  return n.trim();
+}
+
 function render(rows){
   document.getElementById('status').remove();
 
@@ -713,7 +719,7 @@ function render(rows){
       +   '<span class="pedido-fecha mono">' + esc(r.fecha) + '</span>'
       +   '<span style="display:flex;gap:6px;align-items:center;">'
       +     '<span class="estado-badge ' + estadoClass + '">' + esc(estado) + '</span>'
-      +     '<span class="pedido-qty">x' + esc(r.cantidad) + '</span>'
+      +     ((parseInt(r.cantidad, 10) > 0) ? '<span class="pedido-qty">x' + esc(r.cantidad) + '</span>' : '')
       +     (r.total ? '<span class="pedido-total">' + money(r.total) + '</span>' : '')
       +   '</span>'
       + '</div>'
@@ -724,7 +730,7 @@ function render(rows){
       +   '<div><div class="field-label">Cédula</div><div class="field-value">' + esc(r.cedula) + '</div></div>'
       +   '<div><div class="field-label">Entrega</div><div class="field-value">' + esc(r.formaEntrega) + '</div></div>'
       +   '<div style="grid-column:1/-1;"><div class="field-label">Dirección</div><div class="field-value">' + esc(r.direccion) + '</div></div>'
-      +   (r.notas ? '<div style="grid-column:1/-1;"><div class="field-label">Notas</div><div class="field-value">' + esc(r.notas) + '</div></div>' : '')
+      +   (notaLimpia(r) ? '<div style="grid-column:1/-1;"><div class="field-label">Notas</div><div class="field-value">' + esc(notaLimpia(r)) + '</div></div>' : '')
       + '</div>'
       + (hasId ? '<div class="estado-row">' + estadoBtns + '</div>' : '<div class="manual-hint">Pedido antiguo, sin estado editable.</div>')
       + '<div class="actions-row">'

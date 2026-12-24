@@ -42,52 +42,23 @@
 
   .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px;}
   label{display:block;font-size:12.5px;color:var(--muted);margin:0 0 6px;}
-  select,input{
+  input{
     width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:10px;
     background:var(--bg);color:var(--ink);font-size:14px;font-family:inherit;margin-bottom:14px;
   }
-  select:last-child,input:last-child{margin-bottom:0;}
-
-  .variant-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin-bottom:12px;}
-  .variant{border:1px solid var(--border);border-radius:10px;padding:7px;text-align:center;font-size:11px;background:var(--bg);}
-  .variant img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:7px;margin-bottom:5px;}
-  .variant.disabled{opacity:.45;}
-  .vstock{color:var(--accent);margin-bottom:6px;}
-  .variant.disabled .vstock{color:var(--muted);}
-
-  .v-qty-row{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:6px;}
-  .v-qty-btn{width:22px;height:22px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-size:13px;cursor:pointer;line-height:1;}
-  .v-qty-btn:disabled{opacity:.4;cursor:not-allowed;}
-  .v-qty-val{font-family:'IBM Plex Mono',monospace;font-size:12px;min-width:14px;}
-  .v-add-btn{
-    width:100%;padding:6px;border:none;border-radius:7px;
-    background:var(--accent);color:#fff;font-size:11px;font-weight:600;cursor:pointer;
-  }
-  .v-add-btn:disabled{opacity:.4;cursor:not-allowed;}
-
-  .cart-section{margin-bottom:14px;}
-  .cart-empty{color:var(--muted);font-size:13px;padding:4px 0;}
-  .cart-item{
-    display:flex;align-items:center;gap:10px;
-    background:var(--bg);border-radius:10px;padding:8px 10px;margin-bottom:6px;font-size:13px;
-  }
-  .cart-item img{width:34px;height:34px;object-fit:cover;border-radius:6px;}
-  .cart-item-name{flex:1;}
-  .cart-item-qty{font-family:'IBM Plex Mono',monospace;color:var(--accent);}
-  .cart-item-remove{background:none;border:none;color:var(--muted);font-size:16px;cursor:pointer;padding:0 4px;}
+  input:last-child{margin-bottom:0;}
 
   .toggle-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;}
-  .toggle-btn{flex:1;min-width:90px;padding:10px 6px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--ink);font-size:12px;cursor:pointer;}
+  .toggle-btn{flex:1;min-width:90px;padding:12px 6px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--ink);font-size:13px;cursor:pointer;}
   .toggle-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
   .toggle-sub{display:block;font-size:9.5px;opacity:.8;margin-top:2px;font-weight:400;}
-  .cart-item-price{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);}
-  .cart-total{font-size:13px;color:var(--ink);font-weight:600;margin-top:4px;}
 
   .primary-btn{
     width:100%;padding:15px;border:none;border-radius:12px;
     background:var(--accent);color:#fff;font-weight:700;font-size:15px;cursor:pointer;margin-top:8px;
   }
-  .summary{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;white-space:pre-wrap;font-size:13.5px;line-height:1.6;display:none;}
+  .primary-btn:disabled{opacity:.6;cursor:default;}
+  .summary{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;white-space:pre-wrap;font-size:13.5px;line-height:1.6;display:none;margin-top:14px;}
   .wa-btn{
     display:flex;align-items:center;justify-content:center;gap:8px;
     background:#25D366;color:#06210F;font-weight:700;text-decoration:none;
@@ -106,40 +77,26 @@
 
 <main>
   <div class="intro">
-    <h1>Completa tu pedido</h1>
-    <p>Elige tu producto y llena tus datos de envío. Al final te dejamos el mensaje listo para mandarlo por WhatsApp.</p>
+    <h1>Datos de envío</h1>
+    <p>Llena tus datos para preparar tu envío. Al final te dejamos el mensaje listo para mandarlo por WhatsApp.</p>
   </div>
 
-  <h2 class="section">¿Qué vas a comprar?</h2>
+  <h2 class="section">Tipo de compra</h2>
   <div class="card">
-    <label>Tipo de precio</label>
-    <div class="toggle-row">
-      <button class="toggle-btn active" id="btnPrecioUnidad" type="button">Unidad — $24.00<span class="toggle-sub">envío gratis</span></button>
-      <button class="toggle-btn" id="btnPrecioMayor" type="button">Al por mayor<span class="toggle-sub">a partir de 6 piezas</span></button>
-      <button class="toggle-btn" id="btnPrecioCombo" type="button">Combo 2x — $40.00<span class="toggle-sub">envío gratis</span></button>
+    <div class="toggle-row" style="margin-bottom:0;">
+      <button class="toggle-btn active" id="btnUnidad" type="button">Por unidad</button>
+      <button class="toggle-btn" id="btnMayor" type="button">Al por mayor</button>
     </div>
-    <label>Producto</label>
-    <select id="productSelect"><option value="">Cargando productos...</option></select>
-    <div id="variantWrap" style="display:none;">
-      <label>Color y talla — elige cantidad y agrega los que quieras</label>
-      <div class="variant-grid" id="variantGrid"></div>
-    </div>
-  </div>
-
-  <h2 class="section">Tu pedido</h2>
-  <div class="card cart-section">
-    <div class="cart-empty" id="cartEmpty">Todavía no agregaste nada. Elige una foto arriba y dale "Agregar".</div>
-    <div id="cartList"></div>
   </div>
 
   <h2 class="section">Tus datos de envío</h2>
   <div class="card">
-    <label>Nombre completo *</label>
+    <label for="fName">Nombre completo *</label>
     <input id="fName" placeholder="Tu nombre">
-    <label>Teléfono *</label>
-    <input id="fPhone" placeholder="Ej. 0999999999">
-    <label>Cédula *</label>
-    <input id="fCedula" placeholder="Número de cédula">
+    <label for="fPhone">Teléfono *</label>
+    <input id="fPhone" placeholder="Ej. 0999999999" inputmode="tel">
+    <label for="fCedula">Cédula *</label>
+    <input id="fCedula" placeholder="Número de cédula" inputmode="numeric">
     <label>Forma de entrega</label>
     <div class="toggle-row">
       <button class="toggle-btn active" id="btnDomicilio" type="button">A domicilio</button>
@@ -147,24 +104,26 @@
       <button class="toggle-btn" id="btnMotorista" type="button">Por motorista<span class="toggle-sub">solo al norte de Quito</span></button>
     </div>
     <div id="domicilioFields">
-      <label>Ciudad *</label>
+      <label for="fCity">Ciudad *</label>
       <input id="fCity" placeholder="Tu ciudad">
-      <label>Dirección *</label>
+      <label for="fAddress">Dirección *</label>
       <input id="fAddress" placeholder="Dirección completa">
     </div>
     <div id="servientregaFields" style="display:none;">
-      <label>Oficina Servientrega (ciudad/dirección) *</label>
-      <input id="fOffice" placeholder="Ej. Oficina Servientrega, Av. Principal, Quito">
+      <label for="fOfficeCity">Ciudad *</label>
+      <input id="fOfficeCity" placeholder="Ciudad de la oficina">
+      <label for="fOffice">Oficina Servientrega (dirección o nombre) *</label>
+      <input id="fOffice" placeholder="Ej. Av. Principal y Calle 2">
     </div>
     <div id="motoristaFields" style="display:none;">
-      <label>Dirección para el motorista *</label>
+      <label for="fMotoAddress">Dirección para el motorista *</label>
       <input id="fMotoAddress" placeholder="Ciudad y dirección de entrega">
     </div>
-    <label>Notas (opcional)</label>
+    <label for="fNotes">Notas (opcional)</label>
     <input id="fNotes" placeholder="Alguna indicación extra">
   </div>
 
-  <button class="primary-btn" id="buildBtn" type="button">Enviar pedido</button>
+  <button class="primary-btn" id="buildBtn" type="button">Enviar datos</button>
 
   <div class="summary" id="summary"></div>
   <a class="wa-btn" id="waBtn" style="display:none;" target="_blank" rel="noopener">💬 Enviar por WhatsApp</a>
@@ -172,293 +131,109 @@
 </main>
 
 <script>
-var CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRObh23AELq2-BNj7mOJQc_5FzQWTuVtHSuod2R0KP_egjU0CSTdY0G_6DgUH0xoCYI6orcAOMJo9iI/pub?gid=0&single=true&output=csv";
 var BACKEND_URL = "https://script.google.com/macros/s/AKfycbxPsa_IDV7JwbsK7udjEq7sxFS2mkXyIfvC00mdxB8AuOOmh3DhX999e-WTfiafrj6Z/exec";
 var WHATSAPP_NUMBER = "593979805503";
-var PRECIO_UNIDAD = 24.00;
-var PRECIO_MAYOR = 13.50;
-var PRECIO_COMBO = 40.00;
 
-var PRODUCTS = {};
-var tileQty = {};
-var cart = [];
 var deliveryMethod = "domicilio";
-var precioTipo = "unidad";
+var tipoCompra = "unidad";
+var TIPO_TEXTO = { unidad: 'Por unidad', mayor: 'Al por mayor' };
 
-function calcPrecio(tipo, cantidad){
-  if(tipo === 'mayor') return { unitario: PRECIO_MAYOR, total: Math.round(cantidad * PRECIO_MAYOR * 100) / 100 };
-  if(tipo === 'combo') return { unitario: PRECIO_COMBO / 2, total: Math.round((cantidad / 2) * PRECIO_COMBO * 100) / 100 };
-  return { unitario: PRECIO_UNIDAD, total: Math.round(cantidad * PRECIO_UNIDAD * 100) / 100 };
-}
-function tipoStep(tipo){ return tipo === 'combo' ? 2 : 1; }
-function tipoMin(tipo){ if(tipo === 'combo') return 2; if(tipo === 'mayor') return 6; return 1; }
-function money(n){ return '$' + Number(n).toFixed(2); }
-
-function parseCSV(text){
-  var lines = text.replace(/\r/g,"").split("\n").filter(function(l){ return l.trim().length; });
-  var headers = lines[0].split(",").map(function(h){ return h.trim(); });
-  return lines.slice(1).map(function(line){
-    var cells = line.split(",");
-    var row = {};
-    headers.forEach(function(h, i){ row[h] = (cells[i]||"").trim(); });
-    return row;
-  });
-}
-function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function generarId(){ return Date.now().toString(36) + Math.random().toString(36).substr(2,6); }
+function $(id){ return document.getElementById(id); }
 
-fetch(CSV_URL, {cache:"no-store"})
-  .then(function(r){ return r.text(); })
-  .then(function(text){
-    var rows = parseCSV(text);
-    rows.forEach(function(r){
-      if(!PRODUCTS[r.producto]) PRODUCTS[r.producto] = [];
-      PRODUCTS[r.producto].push(r);
-    });
-    var select = document.getElementById('productSelect');
-    select.innerHTML = '<option value="">Selecciona un producto</option>' +
-      Object.keys(PRODUCTS).map(function(p){ return '<option value="'+esc(p)+'">'+esc(p)+'</option>'; }).join('');
-  })
-  .catch(function(err){
-    document.getElementById('productSelect').innerHTML = '<option value="">No se pudo cargar</option>';
-    console.error(err);
-  });
-
-document.getElementById('productSelect').addEventListener('change', function(){
-  var pname = this.value;
-  var wrap = document.getElementById('variantWrap');
-  if(!pname){ wrap.style.display = 'none'; return; }
-  wrap.style.display = 'block';
-  var variants = PRODUCTS[pname];
-  var min = tipoMin(precioTipo);
-  tileQty = {};
-  document.getElementById('variantGrid').innerHTML = variants.map(function(v, i){
-    var stock = parseInt(v.stock, 10) || 0;
-    var out = stock === 0;
-    tileQty[i] = stock > 0 ? Math.min(min, stock) : min;
-    return '<div class="variant'+(out?' disabled':'')+'" data-idx="'+i+'" data-product="'+esc(pname)+'">'
-      + '<img src="'+esc(v.imagen)+'" alt="">'
-      + '<div>'+esc(v.variante)+'</div>'
-      + '<div class="vstock">'+(out?'Agotado':(stock+' disp.'))+'</div>'
-      + (out ? '' :
-          '<div class="v-qty-row">'
-          + '<button class="v-qty-btn" type="button" data-action="minus" data-idx="'+i+'">−</button>'
-          + '<span class="v-qty-val" id="vqty-'+i+'">'+tileQty[i]+'</span>'
-          + '<button class="v-qty-btn" type="button" data-action="plus" data-idx="'+i+'">+</button>'
-          + '</div>'
-          + '<button class="v-add-btn" type="button" data-action="add" data-idx="'+i+'">Agregar</button>')
-      + '</div>';
-  }).join('');
-});
-
-document.getElementById('variantGrid').addEventListener('click', function(e){
-  var btn = e.target.closest('button');
-  if(!btn) return;
-  var idx = parseInt(btn.dataset.idx, 10);
-  var pname = document.getElementById('productSelect').value;
-  var row = PRODUCTS[pname][idx];
-  var stock = parseInt(row.stock, 10) || 0;
-  var action = btn.dataset.action;
-  var step = tipoStep(precioTipo);
-  var min = tipoMin(precioTipo);
-
-  if(action === 'minus'){
-    if(tileQty[idx] > min) tileQty[idx] -= step;
-    document.getElementById('vqty-'+idx).textContent = tileQty[idx];
-  } else if(action === 'plus'){
-    if(tileQty[idx] + step <= stock) tileQty[idx] += step;
-    document.getElementById('vqty-'+idx).textContent = tileQty[idx];
-  } else if(action === 'add'){
-    if(tileQty[idx] < min){ alert('Esta opción es de mínimo ' + min + ' unidades.'); return; }
-    var precio = calcPrecio(precioTipo, tileQty[idx]);
-    cart.push({
-      producto: row.producto,
-      variante: row.variante,
-      imagen: row.imagen,
-      cantidad: tileQty[idx],
-      precioUnitario: precio.unitario,
-      total: precio.total,
-      tipoPrecio: precioTipo
-    });
-    tileQty[idx] = Math.min(min, stock);
-    document.getElementById('vqty-'+idx).textContent = tileQty[idx];
-    renderCart();
-  }
-});
-
-function setPrecioTipo(tipo){
-  precioTipo = tipo;
-  var min = tipoMin(tipo);
-  Object.keys(tileQty).forEach(function(idx){
-    var pname = document.getElementById('productSelect').value;
-    var stock = parseInt(PRODUCTS[pname][idx].stock, 10) || 0;
-    tileQty[idx] = stock > 0 ? Math.min(min, stock) : min;
-    var el = document.getElementById('vqty-'+idx);
-    if(el) el.textContent = tileQty[idx];
-  });
+function setTipo(t){
+  tipoCompra = t;
+  $('btnUnidad').classList.toggle('active', t === 'unidad');
+  $('btnMayor').classList.toggle('active', t === 'mayor');
 }
+$('btnUnidad').addEventListener('click', function(){ setTipo('unidad'); });
+$('btnMayor').addEventListener('click', function(){ setTipo('mayor'); });
 
-document.getElementById('btnPrecioUnidad').addEventListener('click', function(){
-  setPrecioTipo('unidad');
-  this.classList.add('active');
-  document.getElementById('btnPrecioMayor').classList.remove('active');
-  document.getElementById('btnPrecioCombo').classList.remove('active');
-});
-document.getElementById('btnPrecioMayor').addEventListener('click', function(){
-  setPrecioTipo('mayor');
-  this.classList.add('active');
-  document.getElementById('btnPrecioUnidad').classList.remove('active');
-  document.getElementById('btnPrecioCombo').classList.remove('active');
-});
-document.getElementById('btnPrecioCombo').addEventListener('click', function(){
-  setPrecioTipo('combo');
-  this.classList.add('active');
-  document.getElementById('btnPrecioUnidad').classList.remove('active');
-  document.getElementById('btnPrecioMayor').classList.remove('active');
-});
-
-function renderCart(){
-  var empty = document.getElementById('cartEmpty');
-  var list = document.getElementById('cartList');
-  if(cart.length === 0){
-    empty.style.display = 'block';
-    list.innerHTML = '';
-    return;
-  }
-  empty.style.display = 'none';
-  var tipoLabel = { unidad: 'unidad', mayor: 'mayor', combo: 'combo' };
-  list.innerHTML = cart.map(function(item, i){
-    return '<div class="cart-item">'
-      + '<img src="' + esc(item.imagen) + '" alt="">'
-      + '<span class="cart-item-name">' + esc(item.producto) + ' — ' + esc(item.variante) + '<br>'
-      +   '<span class="cart-item-price">' + money(item.total) + ' (' + (tipoLabel[item.tipoPrecio] || 'unidad') + ')</span></span>'
-      + '<span class="cart-item-qty">x' + item.cantidad + '</span>'
-      + '<button class="cart-item-remove" type="button" data-i="' + i + '">✕</button>'
-      + '</div>';
-  }).join('');
-  var grandTotal = cart.reduce(function(sum, item){ return sum + item.total; }, 0);
-  list.innerHTML += '<div class="cart-total">Total: ' + money(grandTotal) + '</div>';
+function setEntrega(m){
+  deliveryMethod = m;
+  $('btnDomicilio').classList.toggle('active', m === 'domicilio');
+  $('btnServientrega').classList.toggle('active', m === 'servientrega');
+  $('btnMotorista').classList.toggle('active', m === 'motorista');
+  $('domicilioFields').style.display = m === 'domicilio' ? 'block' : 'none';
+  $('servientregaFields').style.display = m === 'servientrega' ? 'block' : 'none';
+  $('motoristaFields').style.display = m === 'motorista' ? 'block' : 'none';
 }
+$('btnDomicilio').addEventListener('click', function(){ setEntrega('domicilio'); });
+$('btnServientrega').addEventListener('click', function(){ setEntrega('servientrega'); });
+$('btnMotorista').addEventListener('click', function(){ setEntrega('motorista'); });
 
-document.getElementById('cartList').addEventListener('click', function(e){
-  var btn = e.target.closest('.cart-item-remove');
-  if(!btn) return;
-  cart.splice(parseInt(btn.dataset.i, 10), 1);
-  renderCart();
-});
-
-document.getElementById('btnDomicilio').addEventListener('click', function(){
-  deliveryMethod = 'domicilio';
-  this.classList.add('active');
-  document.getElementById('btnServientrega').classList.remove('active');
-  document.getElementById('btnMotorista').classList.remove('active');
-  document.getElementById('domicilioFields').style.display = 'block';
-  document.getElementById('servientregaFields').style.display = 'none';
-  document.getElementById('motoristaFields').style.display = 'none';
-});
-document.getElementById('btnServientrega').addEventListener('click', function(){
-  deliveryMethod = 'servientrega';
-  this.classList.add('active');
-  document.getElementById('btnDomicilio').classList.remove('active');
-  document.getElementById('btnMotorista').classList.remove('active');
-  document.getElementById('domicilioFields').style.display = 'none';
-  document.getElementById('servientregaFields').style.display = 'block';
-  document.getElementById('motoristaFields').style.display = 'none';
-});
-document.getElementById('btnMotorista').addEventListener('click', function(){
-  deliveryMethod = 'motorista';
-  this.classList.add('active');
-  document.getElementById('btnDomicilio').classList.remove('active');
-  document.getElementById('btnServientrega').classList.remove('active');
-  document.getElementById('domicilioFields').style.display = 'none';
-  document.getElementById('servientregaFields').style.display = 'none';
-  document.getElementById('motoristaFields').style.display = 'block';
-});
-
-document.getElementById('buildBtn').addEventListener('click', function(){
-  if(cart.length === 0){ alert('Agrega al menos un producto antes de enviar.'); return; }
-  var name = document.getElementById('fName').value.trim();
-  var phone = document.getElementById('fPhone').value.trim();
-  var cedula = document.getElementById('fCedula').value.trim();
-  var notes = document.getElementById('fNotes').value.trim();
+$('buildBtn').addEventListener('click', function(){
+  var name = $('fName').value.trim();
+  var phone = $('fPhone').value.trim();
+  var cedula = $('fCedula').value.trim();
+  var notes = $('fNotes').value.trim();
   if(!name || !phone || !cedula){ alert('Completa nombre, teléfono y cédula.'); return; }
 
   var deliveryLine, addressLine;
   if(deliveryMethod === 'domicilio'){
-    var city = document.getElementById('fCity').value.trim();
-    var address = document.getElementById('fAddress').value.trim();
+    var city = $('fCity').value.trim();
+    var address = $('fAddress').value.trim();
     if(!city || !address){ alert('Completa ciudad y dirección.'); return; }
     deliveryLine = 'A domicilio';
     addressLine = city + ' - ' + address;
   } else if(deliveryMethod === 'servientrega'){
-    var office = document.getElementById('fOffice').value.trim();
-    if(!office){ alert('Completa la oficina Servientrega.'); return; }
+    var office = $('fOffice').value.trim();
+    var officeCity = $('fOfficeCity').value.trim();
+    if(!office || !officeCity){ alert('Completa la ciudad y la oficina Servientrega.'); return; }
     deliveryLine = 'Oficina Servientrega';
-    addressLine = office;
+    addressLine = office + ', ' + officeCity;
   } else {
-    var motoAddress = document.getElementById('fMotoAddress').value.trim();
+    var motoAddress = $('fMotoAddress').value.trim();
     if(!motoAddress){ alert('Completa la dirección para el motorista.'); return; }
     deliveryLine = 'Por motorista';
     addressLine = motoAddress;
   }
 
-  var tipoLabelMsg = { unidad: 'por unidad', mayor: 'al por mayor', combo: 'combo 2x' };
-  var lines = ['Hola TABO STORE! Quiero hacer este pedido:', ''];
-  var grandTotal = 0;
-  cart.forEach(function(item, i){
-    lines.push('Producto ' + (i+1) + ': ' + item.producto);
-    lines.push('Color ' + (i+1) + ': ' + item.variante);
-    lines.push('Cantidad ' + (i+1) + ': ' + item.cantidad + ' (' + (tipoLabelMsg[item.tipoPrecio] || 'por unidad') + ')');
-    lines.push('Subtotal ' + (i+1) + ': $' + item.total.toFixed(2));
-    lines.push('');
-    grandTotal += item.total;
-  });
-  lines.push('Total del pedido: $' + grandTotal.toFixed(2));
-  lines.push('');
-  lines.push('Nombre: ' + name);
-  lines.push('Teléfono: ' + phone);
-  lines.push('Cédula: ' + cedula);
-  lines.push('Forma de entrega: ' + deliveryLine);
-  lines.push('Dirección: ' + addressLine);
+  var lines = [
+    'Hola TABO STORE! Quiero hacer un pedido (' + TIPO_TEXTO[tipoCompra].toLowerCase() + ').',
+    '',
+    'Nombre: ' + name,
+    'Teléfono: ' + phone,
+    'Cédula: ' + cedula,
+    'Forma de entrega: ' + deliveryLine,
+    'Dirección: ' + addressLine
+  ];
   if(notes) lines.push('Notas: ' + notes);
-
   var msg = lines.join('\n');
-  var summary = document.getElementById('summary');
+
+  var summary = $('summary');
   summary.textContent = msg;
   summary.style.display = 'block';
 
-  var items = cart.slice();
-  var i = 0;
-  function sendNext(){
-    if(i >= items.length) return;
-    var item = items[i];
-    fetch(BACKEND_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({
-        producto: item.producto,
-        variante: item.variante,
-        cantidad: item.cantidad,
-        nombre: name,
-        telefono: phone,
-        cedula: cedula,
-        formaEntrega: deliveryLine,
-        direccion: addressLine,
-        notas: notes || '',
-        precioUnitario: item.precioUnitario,
-        total: item.total,
-        id: generarId(),
-        estado: item.tipoPrecio === 'mayor' ? 'Apartado' : 'Pendiente'
-      })
-    }).then(function(){ i++; sendNext(); }).catch(function(){});
-  }
-  sendNext();
+  var btn = $('buildBtn');
+  btn.disabled = true;
+  btn.textContent = 'Datos enviados';
 
-  var waBtn = document.getElementById('waBtn');
+  fetch(BACKEND_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({
+      producto: 'Chaqueta TABO',
+      variante: TIPO_TEXTO[tipoCompra],
+      cantidad: 0,
+      nombre: name,
+      telefono: phone,
+      cedula: cedula,
+      formaEntrega: deliveryLine,
+      direccion: addressLine,
+      notas: notes || '',
+      precioUnitario: '',
+      total: '',
+      id: generarId(),
+      estado: 'Pendiente'
+    })
+  }).catch(function(){});
+
+  var waBtn = $('waBtn');
   waBtn.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
   waBtn.style.display = 'flex';
-  document.getElementById('copyHint').style.display = 'block';
+  $('copyHint').style.display = 'block';
 
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(msg).catch(function(){});
