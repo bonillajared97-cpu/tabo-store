@@ -305,11 +305,13 @@ function renderInv(){
 function agrupar(rows){
   var map = {}, order = [];
   rows.forEach(function(r, idx){
-    if(!r.fecha || !r.cantidad || r.estado === 'Cancelado') return;
+    if(!r.fecha || r.estado === 'Cancelado') return;
     var key = [r.nombre, r.telefono, r.direccion, r.formaEntrega, r.fecha.split(' ')[0]].join('|');
-    if(!map[key]){ map[key] = { r: r, num: ('000' + (idx + 1)).slice(-4), items: [], ids: [], total: 0, apartado: false, notas: [] }; order.push(key); }
+    if(!map[key]){ map[key] = { r: r, num: ('000' + (idx + 1)).slice(-4), items: [], ids: [], total: 0, apartado: false, notas: [], tipo: '' }; order.push(key); }
     var g = map[key];
-    g.items.push({ t: r.producto + ' · ' + r.variante, q: parseInt(r.cantidad, 10) || 1 });
+    var qv = parseInt(r.cantidad, 10) || 0;
+    if(qv > 0) g.items.push({ t: r.producto + ' · ' + r.variante, q: qv });
+    else if(!g.tipo) g.tipo = r.variante;
     if(r.id) g.ids.push(r.id);
     if(r.estado === 'Apartado') g.apartado = true;
     var n = limpiarNotas(r.notas);
@@ -320,7 +322,7 @@ function agrupar(rows){
 }
 
 function optsDe(i){
-  if(!opts[i]) opts[i] = { ciudad: ciudadDe(grupos[i].r).c, pago: grupos[i].apartado ? 'nada' : 'pagado', monto: '' };
+  if(!opts[i]) opts[i] = { ciudad: ciudadDe(grupos[i].r).c, pago: grupos[i].apartado ? 'nada' : 'pagado', monto: '', contenido: grupos[i].items.length ? '' : ('Chaqueta' + (grupos[i].tipo ? ' · ' + grupos[i].tipo : '')) };
   return opts[i];
 }
 
@@ -328,7 +330,7 @@ function renderOrd(){
   if(!grupos.length){ $('ordList').innerHTML = '<div class="row">Todavía no hay pedidos. Puedes escribir una guía a mano abajo.</div>'; return; }
   $('ordList').innerHTML = grupos.map(function(g, i){
     var html = '<div class="ord"><label class="row"><input type="checkbox" data-g="' + i + '"' + (picked[i] ? ' checked' : '') + '>'
-      + '<span class="grow"><b>' + esc(g.r.nombre || 'Sin nombre') + '</b><div class="small">' + esc(g.items.map(function(x){ return x.q + ' x ' + x.t; }).join(' · ')) + '</div>'
+      + '<span class="grow"><b>' + esc(g.r.nombre || 'Sin nombre') + '</b><div class="small">' + esc(g.items.length ? g.items.map(function(x){ return x.q + ' x ' + x.t; }).join(' · ') : (g.tipo || 'Datos de envío')) + '</div>'
       + '<div class="small">' + esc(g.r.fecha) + ' · ' + esc(g.r.estado || 'Pendiente') + ' · $' + g.total.toFixed(2) + '</div></span></label>';
     if(picked[i]){
       var o = optsDe(i);
@@ -338,6 +340,7 @@ function renderOrd(){
         + [['pagado','Pagado'],['cobrar','Cobrar al entregar'],['nada','No mostrar']].map(function(p){ return '<option value="' + p[0] + '"' + (o.pago === p[0] ? ' selected' : '') + '>' + p[1] + '</option>'; }).join('')
         + '</select></div>'
         + '<div><label class="f">Monto a cobrar $</label><input type="number" min="0" step="0.01" data-om="' + i + '" value="' + esc(o.monto) + '" placeholder="Solo si cobras"></div>'
+        + '<div style="grid-column:1/-1;"><label class="f">Lo que lleva (escríbelo, por ejemplo: 2 chaquetas · Negro M)</label><input type="text" data-ot="' + i + '" value="' + esc(o.contenido) + '" placeholder="Opcional"></div>'
         + '</div>';
     }
     return html + '</div>';
@@ -400,8 +403,9 @@ function datosGuias(){
     if(!picked[i]) return;
     var o = optsDe(i), loc = ciudadDe(g.r);
     var dir = loc.c ? loc.d : g.r.direccion;
+    var items = (o.contenido || '').trim() ? [{ t: o.contenido.trim(), q: 0 }] : g.items;
     list.push({ num: g.num, fecha: fechaCorta(g.r.fecha), nombre: g.r.nombre, tel: tel(g.r.telefono), ced: ced(g.r.cedula),
-      entrega: g.r.formaEntrega, ciudad: o.ciudad.trim(), dir: dir, items: g.items, notas: g.notas.join(' · '), pago: o.pago, monto: o.monto });
+      entrega: g.r.formaEntrega, ciudad: o.ciudad.trim(), dir: dir, items: items, notas: g.notas.join(' · '), pago: o.pago, monto: o.monto });
   });
   if($('gManualOn').checked && $('mNombre').value.trim()){
     var hoy = new Date();
@@ -444,8 +448,8 @@ function buildGuides(box){
 
     if(o.items.length){
       var unidades = o.items.reduce(function(s, x){ return s + x.q; }, 0);
-      html += '<div class="cont"><div class="k">Contenido · ' + unidades + (unidades === 1 ? ' prenda' : ' prendas') + '</div>'
-        + o.items.map(function(x){ return '<div class="item"><span>' + esc(x.t) + '</span><b>x ' + x.q + '</b></div>'; }).join('')
+      html += '<div class="cont"><div class="k">Contenido' + (unidades ? ' · ' + unidades + (unidades === 1 ? ' prenda' : ' prendas') : '') + '</div>'
+        + o.items.map(function(x){ return '<div class="item"><span>' + esc(x.t) + '</span>' + (x.q ? '<b>x ' + x.q + '</b>' : '') + '</div>'; }).join('')
         + '</div>';
     }
     if($('gNotas').checked && o.notas) html += '<div class="notes"><b>Notas:</b> ' + esc(o.notas) + '</div>';
@@ -525,6 +529,7 @@ function onChange(e){
   if(d.g !== undefined && picked[d.g] !== t.checked){ picked[d.g] = t.checked; renderOrd(); }
   if(d.oc !== undefined) optsDe(d.oc).ciudad = t.value;
   if(d.op !== undefined) optsDe(d.op).pago = t.value;
+  if(d.ot !== undefined) optsDe(d.ot).contenido = t.value;
   if(d.om !== undefined){ optsDe(d.om).monto = t.value; if(parseFloat(t.value) > 0 && optsDe(d.om).pago !== 'cobrar'){ optsDe(d.om).pago = 'cobrar'; var s = document.querySelector('select[data-op="' + d.om + '"]'); if(s) s.value = 'cobrar'; } }
   $('manualBox').hidden = !$('gManualOn').checked;
   clearTimeout(timer);
