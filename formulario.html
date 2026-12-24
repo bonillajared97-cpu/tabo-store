@@ -65,6 +65,8 @@
     padding:14px;border-radius:12px;font-size:15px;margin-top:12px;
   }
   .hint{font-size:12.5px;color:var(--muted);margin-top:10px;}
+  .error-msg{display:none;margin-top:8px;padding:12px 14px;border-radius:10px;border:1px solid #D9534F;background:rgba(217,83,79,.12);color:#D9534F;font-size:14px;font-weight:600;}
+  input.bad{border-color:#D9534F;}
 </style>
 </head>
 <body>
@@ -123,6 +125,7 @@
     <input id="fNotes" placeholder="Alguna indicación extra">
   </div>
 
+  <div class="error-msg" id="errorMsg" role="alert"></div>
   <button class="primary-btn" id="buildBtn" type="button">Enviar datos</button>
 
   <div class="summary" id="summary"></div>
@@ -162,32 +165,48 @@ $('btnDomicilio').addEventListener('click', function(){ setEntrega('domicilio');
 $('btnServientrega').addEventListener('click', function(){ setEntrega('servientrega'); });
 $('btnMotorista').addEventListener('click', function(){ setEntrega('motorista'); });
 
+function mostrarError(msg, ids){
+  var box = $('errorMsg');
+  box.textContent = msg;
+  box.style.display = 'block';
+  document.querySelectorAll('input.bad').forEach(function(e){ e.classList.remove('bad'); });
+  (ids || []).forEach(function(id){ if(!$(id).value.trim()) $(id).classList.add('bad'); });
+  var primero = (ids || []).map($).filter(function(e){ return !e.value.trim(); })[0];
+  if(primero) primero.focus();
+  box.scrollIntoView({behavior:'smooth', block:'center'});
+}
+function limpiarError(){
+  $('errorMsg').style.display = 'none';
+  document.querySelectorAll('input.bad').forEach(function(e){ e.classList.remove('bad'); });
+}
+
 $('buildBtn').addEventListener('click', function(){
   var name = $('fName').value.trim();
   var phone = $('fPhone').value.trim();
   var cedula = $('fCedula').value.trim();
   var notes = $('fNotes').value.trim();
-  if(!name || !phone || !cedula){ alert('Completa nombre, teléfono y cédula.'); return; }
+  if(!name || !phone || !cedula){ mostrarError('Falta completar: nombre, teléfono y cédula.', ['fName','fPhone','fCedula']); return; }
 
   var deliveryLine, addressLine;
   if(deliveryMethod === 'domicilio'){
     var city = $('fCity').value.trim();
     var address = $('fAddress').value.trim();
-    if(!city || !address){ alert('Completa ciudad y dirección.'); return; }
+    if(!city || !address){ mostrarError('Falta completar la ciudad y la dirección (o cambia la forma de entrega).', ['fCity','fAddress']); return; }
     deliveryLine = 'A domicilio';
     addressLine = city + ' - ' + address;
   } else if(deliveryMethod === 'servientrega'){
     var office = $('fOffice').value.trim();
     var officeCity = $('fOfficeCity').value.trim();
-    if(!office || !officeCity){ alert('Completa la ciudad y la oficina Servientrega.'); return; }
+    if(!office || !officeCity){ mostrarError('Falta completar la ciudad y la oficina de Servientrega.', ['fOfficeCity','fOffice']); return; }
     deliveryLine = 'Oficina Servientrega';
     addressLine = office + ', ' + officeCity;
   } else {
     var motoAddress = $('fMotoAddress').value.trim();
-    if(!motoAddress){ alert('Completa la dirección para el motorista.'); return; }
+    if(!motoAddress){ mostrarError('Falta completar la dirección para el motorista (o cambia la forma de entrega).', ['fMotoAddress']); return; }
     deliveryLine = 'Por motorista';
     addressLine = motoAddress;
   }
+  limpiarError();
 
   var lines = [
     'Hola TABO STORE! Quiero hacer un pedido (' + TIPO_TEXTO[tipoCompra].toLowerCase() + ').',
